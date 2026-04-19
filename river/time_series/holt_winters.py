@@ -13,7 +13,7 @@ class Component(deque): ...
 
 
 class AdditiveLevel(Component):
-    def __init__(self, alpha, iterable=[], maxlen=2):
+    def __init__(self, iterable=[], maxlen=2, alpha: float = 0.1):
         super().__init__(iterable=iterable, maxlen=maxlen)
         self.alpha = alpha
 
@@ -170,7 +170,7 @@ class HoltWinters(time_series.base.Forecaster):
         self.gamma = gamma
         self.seasonality = seasonality
         self.multiplicative = multiplicative
-        self.level = MultiplicativeLevel(alpha) if multiplicative else AdditiveLevel(alpha)
+        self.level = MultiplicativeLevel(alpha) if multiplicative else AdditiveLevel(alpha=alpha)
         self.trend = Trend(beta) if beta else None
         self.season = (
             (
