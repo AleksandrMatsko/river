@@ -13,8 +13,8 @@ class Component(deque): ...
 
 
 class AdditiveLevel(Component):
-    def __init__(self, alpha):
-        super().__init__([], maxlen=2)
+    def __init__(self, alpha, iterable=[], maxlen=2):
+        super().__init__(iterable=iterable, maxlen=maxlen)
         self.alpha = alpha
 
     def update(self, y, trend, season):
